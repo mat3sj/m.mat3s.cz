@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Komáři se ženili</title>
+<meta name="description" content="Písničky z knížky Komáři se ženili.">
+<meta name="theme-color" content="#d9f1ff">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<main>
+  <header>
+    <a class="home" href="/" aria-label="Zpět na hry">🏠</a>
+    <h1>Komáři se ženili</h1>
+  </header>
+
+  <ul class="grid" id="songs"></ul>
+</main>
+
+<footer><a href="https://mat3s.cz">mat3s.cz</a></footer>
+
+<script>
+  // Písničky v pořadí z knížky. Nová písnička = další řádek: název, obrázek (emoji) a odkaz na nahrávku.
+  const SONGS = [
+  ];
+
+  const COLORS = ['#ffd166', '#ff9aa2', '#a0e7e5', '#b4f8c8', '#c3b1e1', '#ffb385', '#9ad0f5', '#f7c8e0'];
+  const list = document.getElementById('songs');
+
+  if (SONGS.length === 0) {
+    list.innerHTML = '<li class="empty">Písničky už brzy 🎶</li>';
+  }
+
+  SONGS.forEach((song, i) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.className = 'tile';
+    a.href = song.url;
+    a.style.setProperty('--c', COLORS[i % COLORS.length]);
+    a.innerHTML = '<span class="num"></span><span class="emoji" aria-hidden="true"></span><span class="name"></span>';
+    a.querySelector('.num').textContent = i + 1;
+    a.querySelector('.emoji').textContent = song.emoji || '🎵';
+    a.querySelector('.name').textContent = song.title;
+    li.append(a);
+    list.append(li);
+  });
+</script>
+</body>
+</html>
