@@ -150,6 +150,33 @@ h1 .wave { display: inline-block; animation: wave 2.4s ease-in-out infinite; tra
   70% { transform: translateY(2px) scale(.97); }
 }
 
+/* A little scene composed from several emoji, positioned by their centres (see SONGS). */
+.art {
+  position: relative;
+  width: 100%;
+  height: clamp(130px, 18vw, 160px);
+  font-size: clamp(3rem, 7vw, 4.2rem);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .45);
+  overflow: hidden;
+}
+.art span {
+  position: absolute;
+  line-height: 1;
+  transform: translate(-50%, -50%) scaleX(var(--flip, 1)) rotate(var(--rot, 0deg));
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .08));
+}
+.art img { display: block; width: 1em; height: 1em; }
+/* The mill wheel turns slowly, like in the song. */
+.art img[src$="mlynske-kolo.svg"] { animation: turn 9s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.tile:hover .art span:first-child { animation: hop .6s ease; }
+
+@keyframes hop {
+  0%, 100% { transform: translate(-50%, -50%) scaleX(var(--flip, 1)) rotate(var(--rot, 0deg)); }
+  40% { transform: translate(-50%, -62%) scaleX(var(--flip, 1)) rotate(var(--rot, 0deg)); }
+}
+
 .tile .name {
   font-size: clamp(1.25rem, 3.4vw, 1.55rem);
   font-weight: 800;
@@ -158,6 +185,7 @@ h1 .wave { display: inline-block; animation: wave 2.4s ease-in-out infinite; tra
 
 .tile .num {
   position: absolute;
+  z-index: 1;
   top: .9rem;
   left: .9rem;
   display: grid;
@@ -181,6 +209,7 @@ h1 .wave { display: inline-block; animation: wave 2.4s ease-in-out infinite; tra
   .grid { grid-template-columns: repeat(2, 1fr); gap: .9rem; }
   .tile { min-height: 165px; padding: 1.4rem .7rem 1.1rem; gap: .5rem; border-radius: 22px; }
   .tile .emoji { font-size: 3.6rem; }
+  .art { height: 105px; font-size: 2.5rem; border-radius: 16px; }
   .tile .name { font-size: 1.05rem; }
   .tile .num { top: .6rem; left: .6rem; min-width: 1.8rem; height: 1.8rem; font-size: .85rem; }
   .tile.big { grid-column: 1 / -1; min-height: 240px; }

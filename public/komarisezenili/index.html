@@ -25,16 +25,34 @@
 <footer><a href="https://mat3s.cz">mat3s.cz</a></footer>
 
 <script>
-  // Písničky v pořadí z knížky. Nová písnička = další řádek: název, obrázek (emoji) a odkaz na nahrávku.
+  // Písničky v pořadí z knížky; odkazy jsou nahrávky z QR kódů na stránkách.
+  // art je scéna na dlaždici: [emoji nebo soubor .svg, x %, y %, velikost, zrcadlit (-1), natočení °].
+  // x a y jsou střed emoji, první emoji je hlavní postava a při najetí poskočí.
   const SONGS = [
+    { title: 'Komáři se ženili', url: 'https://www.infoa.cz/qr/a7a5be4256', art: [
+      ['🦟', 30, 58, 1, -1], ['🦟', 70, 58, 1], ['🎩', 25, 24, .45, 1, -12], ['💐', 50, 76, .5], ['❤️', 50, 26, .38]] },
+    { title: 'Kočka leze dírou', url: 'https://www.infoa.cz/qr/80af5b888e', art: [
+      ['🐈', 28, 66, .95], ['🪟', 72, 40, 1.1], ['🐕', 70, 56, .85]] },
+    { title: 'Já mám koně', url: 'https://www.infoa.cz/qr/3c9373ce4d', art: [
+      ['🐎', 40, 56, 1.15], ['🐴', 78, 38, .7], ['🌾', 82, 78, .55]] },
+    { title: 'Pásla ovečky', url: 'https://www.infoa.cz/qr/3ef45d9e9f', art: [
+      ['👧', 50, 48, 1], ['🐑', 20, 70, .72], ['🐑', 81, 72, .68, -1], ['🌲', 85, 26, .5], ['🌲', 15, 26, .42]] },
+    { title: 'Běží liška k Táboru', url: 'https://www.infoa.cz/qr/a70cfffcfd', art: [
+      ['🦊', 36, 50, 1.05], ['🦔', 76, 70, .7], ['🌲', 84, 26, .55], ['💨', 10, 60, .45]] },
+    { title: 'Holka modrooká', url: 'https://www.infoa.cz/qr/35733ab5b1', art: [
+      ['👧', 36, 44, 1], ['🌼', 66, 58, .42], ['🌊', 70, 80, .65], ['🌊', 30, 86, .55], ['☀️', 84, 22, .45]] },
+    { title: 'Kolo, kolo mlýnský', url: 'https://www.infoa.cz/qr/808a79bc59', art: [
+      ['mlynske-kolo.svg', 44, 50, 1.25], ['🔨', 80, 28, .5, 1, -25], ['🐸', 80, 74, .52], ['💧', 14, 76, .42]] },
+    { title: 'Pec nám spadla', url: 'https://www.infoa.cz/qr/20e8637d37', art: [
+      ['🧱', 44, 62, 1.1], ['💨', 38, 22, .65], ['🔥', 58, 44, .5], ['🐈', 83, 76, .52]] },
+    { title: 'Skákal pes', url: 'https://www.infoa.cz/qr/049ef9799d', art: [
+      ['🐕', 48, 46, 1.1, 1, -15], ['🌾', 15, 74, .7], ['🌾', 85, 74, .7], ['🌺', 82, 22, .42]] },
+    { title: 'Jede, jede poštovský panáček', url: 'https://www.infoa.cz/qr/4b990fb893', art: [
+      ['🐎', 40, 56, 1.15], ['📯', 80, 32, .62], ['✉️', 80, 76, .48]] },
   ];
 
   const COLORS = ['#ffd166', '#ff9aa2', '#a0e7e5', '#b4f8c8', '#c3b1e1', '#ffb385', '#9ad0f5', '#f7c8e0'];
   const list = document.getElementById('songs');
-
-  if (SONGS.length === 0) {
-    list.innerHTML = '<li class="empty">Písničky už brzy 🎶</li>';
-  }
 
   SONGS.forEach((song, i) => {
     const li = document.createElement('li');
@@ -42,10 +60,23 @@
     a.className = 'tile';
     a.href = song.url;
     a.style.setProperty('--c', COLORS[i % COLORS.length]);
-    a.innerHTML = '<span class="num"></span><span class="emoji" aria-hidden="true"></span><span class="name"></span>';
+    a.innerHTML = '<span class="num"></span><span class="art" aria-hidden="true"></span><span class="name"></span>';
     a.querySelector('.num').textContent = i + 1;
-    a.querySelector('.emoji').textContent = song.emoji || '🎵';
     a.querySelector('.name').textContent = song.title;
+    const art = a.querySelector('.art');
+    song.art.forEach(([emoji, x, y, size, flip = 1, rot = 0]) => {
+      const span = document.createElement('span');
+      if (emoji.endsWith('.svg')) {
+        const img = document.createElement('img');
+        img.src = emoji;
+        img.alt = '';
+        span.append(img);
+      } else {
+        span.textContent = emoji;
+      }
+      span.style.cssText = `left:${x}%;top:${y}%;font-size:${size}em;--flip:${flip};--rot:${rot}deg`;
+      art.append(span);
+    });
     li.append(a);
     list.append(li);
   });
