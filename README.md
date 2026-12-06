@@ -11,18 +11,14 @@ Statický rozcestník her a miniaplikací pro nejmenší. Žádný build, celý 
 ## Přidání písničky
 
 V `public/komarisezenili/index.html` přidej do pole `SONGS` řádek s názvem, odkazem na nahrávku
-(z QR kódu na stránce knížky) a scénou na dlaždici:
+(z QR kódu na stránce knížky) a obrázkem:
 
 ```js
-{ title: 'Já mám koně', url: 'https://www.infoa.cz/qr/…', art: [
-  ['🐎', 40, 56, 1.15], ['🐴', 78, 38, .7], ['🌾', 82, 78, .55]] },
+{ title: 'Já mám koně', url: 'https://www.infoa.cz/qr/…', img: 'img/03-ja-mam-kone.jpg' },
 ```
 
-Scéna je seznam `[emoji nebo soubor .svg, x %, y %, velikost, zrcadlit (-1), natočení °]`, x a y jsou
-střed. První položka je hlavní postava a při najetí poskočí. Číslo a barva dlaždice se doplní samy.
-
-Scény jsou vlastní, složené z emoji (mlýnské kolo je `mlynske-kolo.svg`), ne výřezy z knížky:
-ilustrace patří nakladatelství a web je veřejný.
+Obrázek je výřez ilustrace ze stránky knížky, 800 × 600 px (4 : 3), v `public/komarisezenili/img/`.
+Číslo a barva dlaždice se doplní samy podle pořadí.
 
 ## Přidání hry nebo aplikace
 
